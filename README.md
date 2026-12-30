@@ -190,10 +190,15 @@ and evaluation results, depending on the final implementation.
 ## 8. Technology Stack
 
   Technology         Planned Purpose
+  
   Python             Main programming language and application logic
+  
   FastAPI            Backend API development
+  
   Streamlit          Interactive dashboard and user interface
+  
   LLM technologies   Model integration and response generation
+  
   Database           Storage for prompts, test runs and monitoring data
 
 ## 9. Proposed Project Structure
