@@ -1,473 +1,323 @@
-# 🚀 TrustOps AI
-### Prompt Versioning • Regression Testing • Intelligent Release Monitoring
+# TrustOps AI
 
-<div align="center">
+### An Intelligent LLM Testing, Evaluation and Monitoring Platform
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge)
-![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white) ![Streamlit](https://img.shields.io/badge/Frontend-Streamlit-FF4B4B?logo=streamlit&logoColor=white) ![LLM](https://img.shields.io/badge/AI-LLM%20Evaluation-6C63FF) ![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
-**Making Every AI Release More Reliable, Measurable and Trustworthy.**
+> **Build trust. Validate results. Monitor performance.**
 
-</div>
+TrustOps AI is a proposed platform for testing, evaluating and
+monitoring applications powered by Large Language Models (LLMs). It
+helps developers assess response quality, identify potential
+hallucinations, compare prompts, detect regressions and monitor
+performance and API usage.
 
----
+------------------------------------------------------------------------
 
-# 🌐 01. Project Overview
+## 1. Overview
 
-**TrustOps AI** is an intelligent LLMOps platform designed to test, evaluate, version and safely manage changes in Large Language Model applications.
+Large Language Models are used in chatbots, assistants and many business
+applications. However, their responses can sometimes be incorrect,
+irrelevant, inconsistent or unsupported by the provided information.
 
-In modern AI applications, even a small prompt modification can affect response quality, accuracy, latency and cost.
+TrustOps AI aims to provide a central place where developers can test
+and monitor LLM applications. The platform is designed to make
+evaluation repeatable and to help teams understand how prompt or model
+changes affect application quality.
 
-TrustOps AI introduces an automated evaluation and release pipeline that checks prompt changes before they reach users.
+## 2. Problem Statement
 
-Instead of blindly deploying every update, developers can test, compare, evaluate and approve changes with confidence.
+LLM applications can produce unreliable results and may change behaviour
+when prompts or models are updated. Developers need a consistent way to:
 
-### 🎯 Our Mission
+-   Check whether generated answers are correct and relevant.
+-   Identify possible hallucinations and unsupported claims.
+-   Compare alternative prompts.
+-   Detect quality drops after changes through regression testing.
+-   Track response time and API usage costs.
+-   Maintain prompt history and restore earlier versions.
 
-To make AI application updates safer by combining automated testing, intelligent evaluation, performance measurement and reliable rollback mechanisms.
+## 3. Objectives
 
----
+1.  Evaluate the quality, correctness and relevance of LLM responses.
+2.  Identify possible hallucinations and unsupported information.
+3.  Compare prompts using consistent test inputs and evaluation
+    criteria.
+4.  Run regression tests after prompt or model changes.
+5.  Monitor response latency and API usage costs.
+6.  Maintain prompt versions and support rollback.
+7.  Present evaluation and monitoring results in a clear dashboard.
 
-# ⚠️ 02. The Problem We Solve
+## 4. Key Features
 
-Traditional software testing often relies on predictable outputs. LLM applications are different because their responses can vary between runs.
+  -----------------------------------------------------------------------
+  Feature                             Description
+  ----------------------------------- -----------------------------------
+  LLM testing and evaluation          Run test cases and assess generated
+                                      responses against selected
+                                      criteria.
 
-| Problem | Impact |
-|---|---|
-| ❌ Prompt changes | Unexpected response quality degradation |
-| ❌ Hallucinations | Incorrect or misleading answers |
-| ❌ Unstable outputs | Different results across repeated runs |
-| ❌ Increased latency | Slower AI applications |
-| ❌ Higher token usage | Increased operational costs |
-| ❌ No version tracking | Difficult recovery from failed changes |
+  Hallucination checks                Flag claims that appear unsupported
+                                      by the supplied context or
+                                      reference data.
 
-### 💡 Our Solution
+  Prompt comparison                   Run the same test cases against
+                                      different prompts and compare
+                                      results.
 
-TrustOps AI creates a structured testing pipeline that identifies risky prompt changes before release.
+  Regression testing                  Compare new results with a previous
+                                      baseline to detect quality changes.
 
----
+  Performance monitoring              Track response time and other
+                                      available runtime metrics.
 
-# ✨ 03. Core Features
+  API cost tracking                   Estimate usage costs from token or
+                                      usage data and provider pricing.
 
-| Feature | What it does |
-|---|---|
-| 📝 Prompt Version Control | Saves every prompt as a numbered, immutable version. |
-| 🧪 Regression Testing | Checks whether new prompts break existing behaviour. |
-| 🤖 LLM Evaluation | Uses property checks and an LLM judge to evaluate responses. |
-| 📊 Quality Comparison | Compares candidate and live prompt performance. |
-| 🚦 Intelligent Release Gate | Decides PASS, BLOCK or INCONCLUSIVE. |
-| 🔄 Rollback System | Restores a previously approved prompt version. |
-| 🎯 Judge Calibration | Measures AI judge agreement with human evaluations. |
-| 📈 Performance Dashboard | Displays quality, latency and token cost metrics. |
-| 🚀 Canary Release | Tests a candidate release before full promotion. |
+  Prompt version management           Save prompt revisions, view history
+                                      and restore an earlier version.
+  -----------------------------------------------------------------------
 
----
+> **Evaluation note:** Automated hallucination and correctness checks
+> are indicators, not guarantees. Important results may require human
+> review or trusted reference data.
 
-# 🏗️ 04. System Architecture
+## 5. System Architecture
 
-```mermaid
+> **Visual guide:** Blue represents user/interface steps, purple represents backend or decision steps, green represents evaluation or successful outcomes, amber represents model or review steps, and pink represents stored data.
+
+The following diagram shows the proposed high-level architecture.
+Components may be refined during implementation.
+
+``` mermaid
 flowchart TB
-    U(["👨‍💻 Developer"])
-    P["📝 Prompt Version Manager"]
-    DB[("🗄️ SQLite Database")]
-    T["🧪 Regression Test Engine"]
-    L["🤖 LLM Application"]
-    E["🧠 Evaluation Engine"]
-    M["📊 Metrics Analyzer"]
-    G{"🚦 Intelligent Release Gate"}
-    PASS["🟢 PASS"]
-    BLOCK["🔴 BLOCK"]
-    REVIEW["🟡 INCONCLUSIVE"]
-    R["🚀 Release Promotion"]
-    RB["🔄 Rollback"]
-    D["📈 Dashboard"]
+    U[Developer / Tester] --> UI[Streamlit Dashboard]
+    UI --> API[FastAPI Backend]
 
-    U --> P
-    P <--> DB
-    P --> T
-    T --> L
-    L --> E
-    E --> M
-    M --> G
-    G --> PASS
-    G --> BLOCK
-    G --> REVIEW
-    PASS --> R
-    R --> DB
-    BLOCK --> RB
-    REVIEW --> D
-    R --> D
-    RB --> D
+    API --> PM[Prompt Manager]
+    API --> TE[Test and Evaluation Engine]
+    API --> MON[Monitoring and Cost Tracker]
 
-    classDef blue fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef purple fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef cyan fill:#cffafe,stroke:#0891b2,color:#164e63
-    classDef orange fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    classDef green fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef red fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+    PM --> DB[(Database)]
+    TE --> LLM[LLM Provider / Model]
+    TE --> EVAL[Evaluation Metrics]
+    LLM --> TE
+    TE --> DB
+    MON --> DB
 
-    class U blue
-    class P,T,E purple
-    class L,M cyan
-    class G orange
-    class PASS,R green
-    class BLOCK,RB red
-    class REVIEW,D orange
+    DB --> DASH[Results and Analytics]
+    DASH --> UI
+    PM --> UI
 ```
 
----
+### Architecture Components
 
-# 🔄 05. How the Platform Works
+-   **Streamlit Dashboard:** User interface for submitting tests and
+    viewing results.
+-   **FastAPI Backend:** Handles requests and connects the dashboard to
+    platform services.
+-   **Prompt Manager:** Stores prompt versions and supports version
+    comparison and rollback.
+-   **Test and Evaluation Engine:** Executes test cases and evaluates
+    model responses.
+-   **LLM Provider / Model:** Generates responses for the submitted
+    prompts.
+-   **Monitoring and Cost Tracker:** Records response time and available
+    usage information.
+-   **Database:** Stores prompts, test runs, evaluation results and
+    monitoring records.
 
-```mermaid
+## 6. Platform Workflow
+
+The proposed end-to-end workflow is:
+
+``` mermaid
 flowchart TD
-    A(["START"]) --> B["Create or Modify Prompt"]
-    B --> C["Save New Prompt Version"]
-    C --> D["Execute Regression Test Suite"]
-    D --> E["Collect Multiple LLM Responses"]
-    E --> F["Evaluate Response Quality"]
-    F --> G["Measure Latency and Token Cost"]
-    G --> H["Compare Candidate vs Live Version"]
-    H --> I{"Release Gate"}
-    I -->|PASS| J["Promote Candidate"]
-    I -->|BLOCK| K["Reject Candidate"]
-    I -->|INCONCLUSIVE| L["Manual Review"]
-    J --> M["Record Release History"]
-    K --> N["Keep Existing Live Version"]
-    L --> M
-    M --> O(["END"])
-    N --> O
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111
-    style B fill:#e0e7ff,stroke:#4f46e5,color:#111
-    style C fill:#ede9fe,stroke:#7c3aed,color:#111
-    style D fill:#f3e8ff,stroke:#9333ea,color:#111
-    style E fill:#cffafe,stroke:#0891b2,color:#111
-    style F fill:#ccfbf1,stroke:#0d9488,color:#111
-    style G fill:#fef3c7,stroke:#d97706,color:#111
-    style H fill:#ffedd5,stroke:#ea580c,color:#111
-    style I fill:#fed7aa,stroke:#c2410c,color:#111
-    style J fill:#dcfce7,stroke:#16a34a,color:#111
-    style K fill:#fee2e2,stroke:#dc2626,color:#111
-    style L fill:#fef9c3,stroke:#ca8a04,color:#111
+    A([Start]) --> B[Submit prompt or connect LLM application]
+    B --> C[Select test cases and evaluation criteria]
+    C --> D[Send test inputs to the LLM]
+    D --> E[Collect generated responses]
+    E --> F[Evaluate response quality and relevance]
+    F --> G[Check for possible hallucinations]
+    G --> H[Measure response time and API usage]
+    H --> I[Compare results with baseline]
+    I --> J[Save test and monitoring results]
+    J --> K[Display results on Streamlit dashboard]
+    K --> L{Performance acceptable?}
+    L -->|Yes| M([Complete])
+    L -->|No| N[Review prompt and update version]
+    N --> O[Run tests again]
+    O --> D
 ```
 
-### 📌 Release Gate Modes
+### Workflow Explanation
 
-| Gate Mode | Purpose |
-|---|---|
-| No Gate | Allows every change. |
-| Exact Match | Checks exact response matches. |
-| Average Score | Compares average evaluation scores. |
-| Noise-Aware Gate | Considers repeated-run variation and confidence intervals. |
+1.  A developer submits a prompt or connects an LLM application.
+2.  The developer selects test inputs and evaluation criteria.
+3.  TrustOps AI sends the inputs to the selected LLM.
+4.  The generated responses are collected.
+5.  The evaluation engine checks response quality and relevance.
+6.  The platform flags possible hallucinations or unsupported claims.
+7.  Response time and available API usage data are recorded.
+8.  Results are compared with a saved baseline.
+9.  Results are stored and displayed on the dashboard.
+10. If performance drops, the developer can revise the prompt and run
+    the tests again.
 
-The noise-aware gate considers response quality alongside meaningful latency and cost changes.
+## 7. Prompt Version Lifecycle
 
----
+Prompt version management helps developers understand the impact of
+prompt updates and return to an earlier version when needed.
 
-# 🧠 06. Intelligent Evaluation Engine
-
-TrustOps AI uses two evaluation approaches.
-
-### A. Property-Based Evaluation
-
-- `contains` – Checks required content.
-- `not_contains` – Detects unwanted content.
-- `regex` – Validates response patterns.
-- `max_length` – Checks response length.
-- `valid_json` – Validates JSON responses.
-- `refusal_expected` – Checks expected refusals.
-
-### B. LLM-as-a-Judge
-
-An LLM evaluates the quality of generated responses and provides a validated score.
-
-The judge is calibrated against human-labelled answers to understand how reliably it evaluates responses.
-
-### C. Statistical Comparison
-
-We use:
-
-- Repeated test runs.
-- Paired bootstrap confidence intervals.
-- Accuracy.
-- Cohen's Kappa.
-- Confusion matrix.
-
----
-
-# 📊 07. Performance Metrics
-
-The platform measures the reliability of both the LLM application and its release gate.
-
-| Metric | Meaning |
-|---|---|
-| 🎯 Catch Rate | Percentage of bad changes detected. |
-| ⚠️ False Alarm Rate | Percentage of harmless changes incorrectly blocked. |
-| 🤝 Cohen's Kappa | Agreement between human labels and AI judge. |
-| ⏱️ Latency | Time taken to generate responses. |
-| 💰 Token Cost | Estimated cost of model usage. |
-| 🔄 Rollback Time | Time required to restore an earlier version. |
-| 📉 Run-to-Run Noise | Variation between repeated evaluations. |
-
-### 📈 Evaluation Dashboard Concept
-
-```mermaid
-flowchart LR
-    A["📥 Test Results"] --> B["📊 Quality Analysis"]
-    A --> C["⏱️ Latency Analysis"]
-    A --> D["💰 Cost Analysis"]
-    B --> E["📈 Dashboard"]
-    C --> E
-    D --> E
-    E --> F["🚦 Release Decision"]
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111
-    style B fill:#ede9fe,stroke:#7c3aed,color:#111
-    style C fill:#cffafe,stroke:#0891b2,color:#111
-    style D fill:#fef3c7,stroke:#d97706,color:#111
-    style E fill:#dcfce7,stroke:#16a34a,color:#111
-    style F fill:#ffedd5,stroke:#ea580c,color:#111
+``` mermaid
+flowchart TD
+    A[Create prompt] --> B[Save as Version 1]
+    B --> C[Run evaluation tests]
+    C --> D[Save evaluation results]
+    D --> E[Edit prompt]
+    E --> F[Save as new version]
+    F --> G[Run regression tests]
+    G --> H{Quality improved or maintained?}
+    H -->|Yes| I[Keep new version]
+    H -->|No| J[Review changes]
+    J --> K[Restore previous version]
+    K --> C
 ```
 
-*Dashboard charts will display actual evaluation results once the platform is implemented.*
+Each version can be associated with its prompt text, creation details
+and evaluation results, depending on the final implementation.
 
----
+## 8. Technology Stack
 
-# 💻 08. Technology Stack
+  Technology         Planned Purpose
+  ------------------ ----------------------------------------------------
+  Python             Main programming language and application logic
+  FastAPI            Backend API development
+  Streamlit          Interactive dashboard and user interface
+  LLM technologies   Model integration and response generation
+  Database           Storage for prompts, test runs and monitoring data
 
-| Layer | Technology |
-|---|---|
-| Programming | Python 3.10+ |
-| Backend | FastAPI |
-| Language Model | Ollama |
-| Database | SQLite |
-| Frontend | HTML, CSS, JavaScript |
-| Visualization | Chart.js |
-| Testing | Pytest |
-| CI/CD | GitHub Actions |
-| Packaging | Docker |
-| Version Control | Git & GitHub |
+## 9. Proposed Project Structure
 
----
-
-# 📁 09. Project Structure
-
-```text
+``` text
 TrustOps-AI/
-│
 ├── backend/
-│   └── main.py
-│
+│   ├── main.py
+│   ├── api/
+│   └── services/
 ├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
+│   └── app.py
 ├── prompts/
-│   └── prompt_versions.py
-│
-├── evaluation/
-│   ├── evaluator.py
-│   └── judge.py
-│
+│   └── prompt_versions/
 ├── tests/
-│   ├── test_prompts.py
+│   ├── test_evaluation.py
 │   └── test_regression.py
-│
 ├── data/
-│   └── DATA_CARD.md
-│
-├── docs/
-│   └── weekly_log.md
-│
 ├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-├── .gitignore
 └── README.md
 ```
 
----
+This is a suggested structure. The folders and files should be adjusted
+to match the actual implementation.
 
-# 🗺️ 10. Development Roadmap
+## 10. Getting Started
 
-```mermaid
-flowchart TD
-    A["01. Project Setup"] --> B["02. Backend Development"]
-    B --> C["03. Local LLM Integration"]
-    C --> D["04. Regression Test Suite"]
-    D --> E["05. Response Evaluation"]
-    E --> F["06. Prompt Versioning"]
-    F --> G["07. Release Gate"]
-    G --> H["08. Canary & Rollback"]
-    H --> I["09. Dashboard & CI/CD"]
-    I --> J["10. Testing & Documentation"]
-
-    classDef phase1 fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef phase2 fill:#ede9fe,stroke:#7c3aed,color:#111
-    classDef phase3 fill:#cffafe,stroke:#0891b2,color:#111
-    classDef phase4 fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef phase5 fill:#fef3c7,stroke:#d97706,color:#111
-
-    class A,B phase1
-    class C,D phase2
-    class E,F phase3
-    class G,H phase4
-    class I,J phase5
-```
-
----
-
-# 🧪 11. Dataset
-
-Our project uses a team-created dataset.
-
-| Dataset Component | Target Size |
-|---|---:|
-| Regression Test Cases | 150–300 |
-| Human-Labelled Answers | Approximately 100 |
-| Deliberately Bad Prompt Edits | 30+ |
-| Harmless Prompt Edits | 30+ |
-
-Test categories include:
-
-- Normal cases
-- Edge cases
-- Adversarial cases
-- Past-failure cases
-
-Dataset sources, licences, row counts and splits will be documented in `DATA_CARD.md`.
-
----
-
-# ⚙️ 12. Installation and Setup
+The following commands are a planned setup example. They assume the
+project uses the folder structure shown above.
 
 ### Prerequisites
 
-- Python 3.10 or above.
-- Git.
-- Ollama.
-- Docker (for containerized execution).
+-   Python installed.
+-   Git installed.
+-   Access credentials for an LLM provider, if a hosted model is used.
 
-### Step 1: Clone Repository
+### Installation
 
-```bash
-git clone YOUR_REPOSITORY_URL
+``` bash
+git clone <repository-url>
 cd TrustOps-AI
 ```
 
-### Step 2: Create Virtual Environment
+Create and activate a virtual environment:
 
-```bash
-python -m venv venv
+``` bash
+python -m venv .venv
 ```
-
-### Step 3: Activate Environment
 
 Windows:
 
-```bash
-venv\Scripts\activate
+``` bash
+.venv\Scripts\activate
 ```
 
-### Step 4: Install Dependencies
+Install dependencies:
 
-```bash
+``` bash
 pip install -r requirements.txt
 ```
 
-### Step 5: Start Backend
+### Run the Backend
 
-```bash
+``` bash
 uvicorn backend.main:app --reload
 ```
 
-### Step 6: Open API Documentation
+### Run the Dashboard
 
-```text
-http://127.0.0.1:8000/docs
+Open another terminal in the project directory:
+
+``` bash
+streamlit run frontend/app.py
 ```
 
-*These instructions will be finalized as the corresponding modules are developed.*
+> Update these commands when the actual backend entry point,
+> dependencies and configuration are finalized. Store API keys in
+> environment variables; do not commit secrets to the repository.
 
----
+## 11. Expected Outcomes
 
-# 👥 13. Team TrustOps AI
+TrustOps AI is intended to help developers:
 
-| Member | Responsibility |
-|---|---|
-| **Vaishnavi Nitin Bhise** | LLM Application, FastAPI, Docker |
-| **Srushti Navnath Jamdar** | Test Suite, Annotation, Judge Calibration |
-| **Pranjal Dhananjay Dhamane** | Versioning, CI Gate, Canary & Rollback |
+-   Evaluate LLM responses in a repeatable way.
+-   Find potentially incorrect or unsupported answers.
+-   Compare prompt performance.
+-   Identify regressions after updates.
+-   Understand response-time and API-cost trends.
+-   Maintain prompt history and restore earlier versions.
 
-### 🤝 Collaboration
+## 12. Limitations
 
-We work together using GitHub branches, commits and pull requests to maintain code quality and track project progress.
+-   Automated evaluation may not detect every incorrect or misleading
+    response.
+-   Hallucination checks depend on the evaluation method and available
+    reference context.
+-   Cost estimates depend on provider usage data and pricing
+    information.
+-   Monitoring depends on the metrics and integrations exposed by the
+    selected LLM provider.
+-   Human review may still be necessary for high-impact or ambiguous
+    outputs.
 
----
+## 13. Future Scope
 
-# 🌟 14. Our Unique Contribution
+-   Integration with multiple LLM providers.
+-   Real-time monitoring and configurable alerts.
+-   Advanced evaluation metrics and custom test datasets.
+-   Detailed analytics and downloadable reports.
+-   Team collaboration and role-based access.
+-   Integration with CI/CD pipelines for automated regression testing.
 
-What makes TrustOps AI valuable?
+## 14. Conclusion
 
-1. **Noise-aware evaluation:** Uses repeated runs and confidence intervals to make better release decisions.
-2. **Gate reliability measurement:** Evaluates how often the gate catches bad changes and incorrectly blocks harmless changes.
-3. **Multi-dimensional decisions:** Considers quality, latency and cost together.
-4. **Local-first architecture:** Uses free and open-source tools to run on a laptop.
-5. **Safe releases:** Supports canary promotion and rollback.
+TrustOps AI aims to improve the reliability of LLM-based applications
+through testing, evaluation and monitoring. By combining response
+evaluation, hallucination checks, prompt comparison, regression testing,
+performance monitoring and prompt version management, the platform will
+help developers identify issues and make informed improvements.
 
----
+------------------------------------------------------------------------
 
-# 🔮 15. Future Enhancements
-
-Potential extensions beyond this semester's scope:
-
-- Advanced hallucination and safety evaluation.
-- Full production monitoring.
-- Multi-model support.
-- Cloud deployment.
-- Multilingual evaluation.
-
----
-
-# 📚 16. References
-
-1. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
-2. [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList](https://arxiv.org/abs/2005.04118)
-3. [Langfuse – Prompt CI/CD](https://langfuse.com/resources/engineering/prompt-cicd)
-4. [Promptfoo – CI/CD Integration](https://promptfoo.dev/docs/integrations/ci-cd/)
-5. [FastAPI Documentation](https://fastapi.tiangolo.com/)
-6. [Ollama Documentation](https://ollama.com/)
-7. [SQLite Documentation](https://www.sqlite.org/docs.html)
-8. [GitHub Actions Documentation](https://docs.github.com/actions)
-
----
-
-# 🔐 17. Project Guidelines
-
-- Free and open-source tools only.
-- Never commit API keys, secrets or private model weights.
-- Keep test results reproducible.
-- Report failures and evaluation variance honestly.
-- Maintain weekly progress logs.
-- Use branches and pull requests for team collaboration.
-- Declare AI coding assistants in the final report.
-
----
-
-<div align="center">
-
-## 💙 TRUSTOPS AI
-
-### "Test Before You Trust. Evaluate Before You Release."
-
-**Building Trust in Every AI Release.**
-
-Made with ❤️ by Team TrustOps AI
-
-</div>
+**Project:** TrustOps AI\
+**Category:** LLM Testing, Evaluation and Monitoring\
+**Planned Technologies:** Python, FastAPI, Streamlit and LLM
+technologies
