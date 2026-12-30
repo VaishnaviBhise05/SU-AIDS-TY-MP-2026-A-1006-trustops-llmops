@@ -15,7 +15,7 @@ Mini Project 2026–27 | TY B.Tech AI & DS | Sanjivani University | Handbook pro
 | Related roles (per handbook) | MLOps / Platform Engineer, Forward Deployed Engineer |
 | Level | L2 this semester; extended towards L3 (deployed and monitored) in final year |
 | Programme | TY B.Tech AI & DS, Sanjivani University |
-| Division / Team number | [A] / [TEAM] |
+| Division | A |
 | Guide |Satyanarayana Jitendra |
 | GitHub repository | https://github.com/[username]/SU-AIDS-TY-MP-2026-[DIV]-[TEAM]-trustops-llmops |
 
