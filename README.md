@@ -1,473 +1,249 @@
-# 🚀 TrustOps AI
-### Prompt Versioning • Regression Testing • Intelligent Release Monitoring
+# TrustOps AI
 
-<div align="center">
+**Prompt Versioning, Regression Gating and Rollback for Language Model Applications in Continuous Delivery**
 
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-![Ollama](https://img.shields.io/badge/Ollama-Local%20LLM-black?style=for-the-badge)
-![SQLite](https://img.shields.io/badge/SQLite-Database-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-Containerization-2496ED?style=for-the-badge&logo=docker&logoColor=white)
-![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-CI%2FCD-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
+Mini Project 2026–27 | TY B.Tech AI & DS | Sanjivani University | Handbook Problem Code: **MP-12.3** | Domain: MLOps and LLMOps
 
-**Making Every AI Release More Reliable, Measurable and Trustworthy.**
+## 1. Project Identity
 
-</div>
-
----
-
-# 🌐 01. Project Overview
-
-**TrustOps AI** is an intelligent LLMOps platform designed to test, evaluate, version and safely manage changes in Large Language Model applications.
-
-In modern AI applications, even a small prompt modification can affect response quality, accuracy, latency and cost.
-
-TrustOps AI introduces an automated evaluation and release pipeline that checks prompt changes before they reach users.
-
-Instead of blindly deploying every update, developers can test, compare, evaluate and approve changes with confidence.
-
-### 🎯 Our Mission
-
-To make AI application updates safer by combining automated testing, intelligent evaluation, performance measurement and reliable rollback mechanisms.
-
----
-
-# ⚠️ 02. The Problem We Solve
-
-Traditional software testing often relies on predictable outputs. LLM applications are different because their responses can vary between runs.
-
-| Problem | Impact |
+| Item | Details |
 |---|---|
-| ❌ Prompt changes | Unexpected response quality degradation |
-| ❌ Hallucinations | Incorrect or misleading answers |
-| ❌ Unstable outputs | Different results across repeated runs |
-| ❌ Increased latency | Slower AI applications |
-| ❌ Higher token usage | Increased operational costs |
-| ❌ No version tracking | Difficult recovery from failed changes |
+| Project Title | Prompt Versioning, Regression Gating and Rollback for Language Model Applications in Continuous Delivery |
+| Short Name | TrustOps AI |
+| Handbook Code | MP-12.3 |
+| Domain | Domain 12: MLOps and LLMOps |
+| Related Roles | MLOps / Platform Engineer, Forward Deployed Engineer |
+| Level | L2 this semester; extended towards L3 in final year |
+| Programme | TY B.Tech AI & DS, Sanjivani University |
+| Division | A |
+| Guide | Satyanarayana Jitendra |
+| GitHub Repository | https://github.com/VaishnaviBhise05/SU-AIDS-TY-MP-2026-A-1006-trustops-llmops |
 
-### 💡 Our Solution
+### Team Members
 
-TrustOps AI creates a structured testing pipeline that identifies risky prompt changes before release.
+| Name | PRN | GitHub | Main Responsibility |
+|---|---|---|---|
+| Vaishnavi Nitin Bhise | 2124UDSF1006 | [@VaishnaviBhise05](https://github.com/VaishnaviBhise05) | LLM Application, FastAPI, Docker |
+| Srushti Navnath Jamdar | 2124UDSF1030 | [@Srushti0300](https://github.com/Srushti0300) | Test Suite, Annotation, Judge Calibration |
+| Pranjal Dhananjay Dhamane | 2124UDSF1035 | [@prajudhamane8010](https://github.com/prajudhamane8010) | Versioning, CI Gate, Canary and Rollback |
 
----
+## 2. Problem Statement
 
-# ✨ 03. Core Features
+Language model applications depend heavily on prompts to generate useful and accurate responses. When developers modify a prompt or model, they often release the changes without sufficient testing. Even a small change can silently introduce:
 
-| Feature | What it does |
-|---|---|
-| 📝 Prompt Version Control | Saves every prompt as a numbered, immutable version. |
-| 🧪 Regression Testing | Checks whether new prompts break existing behaviour. |
-| 🤖 LLM Evaluation | Uses property checks and an LLM judge to evaluate responses. |
-| 📊 Quality Comparison | Compares candidate and live prompt performance. |
-| 🚦 Intelligent Release Gate | Decides PASS, BLOCK or INCONCLUSIVE. |
-| 🔄 Rollback System | Restores a previously approved prompt version. |
-| 🎯 Judge Calibration | Measures AI judge agreement with human evaluations. |
-| 📈 Performance Dashboard | Displays quality, latency and token cost metrics. |
-| 🚀 Canary Release | Tests a candidate release before full promotion. |
+- Incorrect or irrelevant answers.
+- Hallucinations and inconsistent responses.
+- Increased response time and latency.
+- Higher token usage and operational costs.
+- Unexpected changes in response quality.
 
----
+TrustOps AI aims to solve this with a free, local-first release pipeline that versions prompts, tests every change against a regression suite, evaluates response quality, and blocks potentially harmful releases before they reach users. It also measures how reliable the release gate itself is.
 
-# 🏗️ 04. System Architecture
+### Why Is This Problem Difficult?
 
-```mermaid
-flowchart TB
-    U(["👨‍💻 Developer"])
-    P["📝 Prompt Version Manager"]
-    DB[("🗄️ SQLite Database")]
-    T["🧪 Regression Test Engine"]
-    L["🤖 LLM Application"]
-    E["🧠 Evaluation Engine"]
-    M["📊 Metrics Analyzer"]
-    G{"🚦 Intelligent Release Gate"}
-    PASS["🟢 PASS"]
-    BLOCK["🔴 BLOCK"]
-    REVIEW["🟡 INCONCLUSIVE"]
-    R["🚀 Release Promotion"]
-    RB["🔄 Rollback"]
-    D["📈 Dashboard"]
+- **Variable LLM outputs:** the same prompt can produce different responses across runs.
+- **Exact matching limitations:** exact text matching is not enough to evaluate responses.
+- **Judge reliability:** an LLM judge can be wrong and must be compared against human labels.
+- **False decisions:** a gate may block harmless changes or allow harmful ones.
+- **Quality vs cost:** a change may improve quality while increasing latency or token cost.
 
-    U --> P
-    P <--> DB
-    P --> T
-    T --> L
-    L --> E
-    E --> M
-    M --> G
-    G --> PASS
-    G --> BLOCK
-    G --> REVIEW
-    PASS --> R
-    R --> DB
-    BLOCK --> RB
-    REVIEW --> D
-    R --> D
-    RB --> D
+## 3. Requirements
 
-    classDef blue fill:#dbeafe,stroke:#2563eb,color:#172554
-    classDef purple fill:#ede9fe,stroke:#7c3aed,color:#3b0764
-    classDef cyan fill:#cffafe,stroke:#0891b2,color:#164e63
-    classDef orange fill:#ffedd5,stroke:#ea580c,color:#7c2d12
-    classDef green fill:#dcfce7,stroke:#16a34a,color:#14532d
-    classDef red fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
+### 3.1 Functional Requirements
 
-    class U blue
-    class P,T,E purple
-    class L,M cyan
-    class G orange
-    class PASS,R green
-    class BLOCK,RB red
-    class REVIEW,D orange
-```
+1. **Prompt Versioning:** store every prompt change as an immutable, numbered version with metadata and a diff view.
+2. **Regression Test Management:** maintain normal, edge, adversarial and past-failure test cases, with JSONL import and export.
+3. **Repeated Test Execution:** run the suite multiple times and record responses, latency, tokens and cost.
+4. **Response Evaluation:** property checks (`contains`, `not_contains`, `regex`, `max_length`, `valid_json`, `refusal_expected`) and an LLM judge that returns a validated score.
+5. **Version Comparison:** compare candidate and live versions using paired bootstrap confidence intervals.
+6. **Release Gate Modes:** No Gate, Exact Match, Average Score and Noise-Aware Gate.
+7. **Safe Release Management:** canary release, promotion with a stored gate result, one-command rollback and append-only release history.
+8. **Judge Calibration:** compare judge results with human labels using accuracy, Cohen's Kappa and a confusion matrix.
+9. **Gate Reliability Experiment:** run induced bad and harmless edits and report catch rate and false-alarm rate per gate mode.
+10. **Dashboard and CLI:** a web dashboard and command-line scripts.
 
----
+### 3.2 Non-Functional Requirements
 
-# 🔄 05. How the Platform Works
+- Runs from a fresh GitHub clone using only the README instructions.
+- Uses free and open-source tools.
+- No secrets, private data or model weights in Git.
+- Reproducible runs using fixed seeds and temperature 0 where possible.
+- Failures, limitations and output variance are reported honestly.
+- Lightweight enough to run on a laptop.
+
+### 3.3 Non-Goals This Semester
+
+Complete hallucination and safety suites, full production monitoring, multi-model support, cloud deployment and additional programming languages are future work.
+
+## 4. Tech Stack
+
+| Layer | Technology | Purpose |
+|---|---|---|
+| Programming Language | [Python 3.10+](https://www.python.org/) | Core development |
+| Backend API | [FastAPI](https://fastapi.tiangolo.com/) | API development |
+| Database | [SQLite](https://www.sqlite.org/) | Prompt versions, test results and release history |
+| Local Language Model | [Ollama](https://ollama.com/) | Running models locally |
+| Testing | [pytest](https://docs.pytest.org/) | Automated testing |
+| CI/CD | [GitHub Actions](https://docs.github.com/actions) | Continuous integration |
+| Packaging | [Docker](https://docs.docker.com/) and Docker Compose | Application packaging |
+| Frontend | HTML, CSS, JavaScript | Dashboard interface |
+| Visualization | [Chart.js](https://www.chartjs.org/) | Charts and evaluation results |
+
+## 5. Dataset
+
+There is no ready-made dataset for this project, so the team creates and maintains it. Sources, licences, row counts and splits will be documented in `DATA_CARD.md`.
+
+### 5.1 Dataset Components
+
+| Component | Target Size | Description |
+|---|---|---|
+| Regression Test Suite | 150–300 cases | Test questions for a demo FAQ assistant |
+| Human Labels | About 100 answers | Labelled acceptable or not by at least two team members |
+| Bad Prompt Edits | 30+ | Deliberately harmful prompt changes |
+| Harmless Prompt Edits | 30+ | Changes that should not cause significant quality loss |
+
+### 5.2 Test Case Categories
+
+- **Normal:** common user questions and expected responses.
+- **Edge:** unusual or boundary-condition inputs.
+- **Adversarial:** inputs designed to challenge the prompt.
+- **Past-failure:** questions based on previously observed failures.
+
+### 5.3 Data Preparation
+
+- Test cases are written from a permitted source, such as public college FAQ pages, with credit.
+- Each test case has relevant property checks.
+- Human labels follow a written labelling guide, with at least two team members.
+- Public dataset licences, if used, are checked and recorded.
+- Dataset splits and row counts are documented.
+
+## 6. How the Problem Is Solved
+
+TrustOps AI follows a structured workflow to test prompt changes and manage releases safely.
+
+### 6.1 System Workflow
 
 ```mermaid
 flowchart TD
-    A(["START"]) --> B["Create or Modify Prompt"]
-    B --> C["Save New Prompt Version"]
-    C --> D["Execute Regression Test Suite"]
-    D --> E["Collect Multiple LLM Responses"]
-    E --> F["Evaluate Response Quality"]
-    F --> G["Measure Latency and Token Cost"]
-    G --> H["Compare Candidate vs Live Version"]
-    H --> I{"Release Gate"}
-    I -->|PASS| J["Promote Candidate"]
-    I -->|BLOCK| K["Reject Candidate"]
-    I -->|INCONCLUSIVE| L["Manual Review"]
-    J --> M["Record Release History"]
-    K --> N["Keep Existing Live Version"]
-    L --> M
-    M --> O(["END"])
-    N --> O
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111
-    style B fill:#e0e7ff,stroke:#4f46e5,color:#111
-    style C fill:#ede9fe,stroke:#7c3aed,color:#111
-    style D fill:#f3e8ff,stroke:#9333ea,color:#111
-    style E fill:#cffafe,stroke:#0891b2,color:#111
-    style F fill:#ccfbf1,stroke:#0d9488,color:#111
-    style G fill:#fef3c7,stroke:#d97706,color:#111
-    style H fill:#ffedd5,stroke:#ea580c,color:#111
-    style I fill:#fed7aa,stroke:#c2410c,color:#111
-    style J fill:#dcfce7,stroke:#16a34a,color:#111
-    style K fill:#fee2e2,stroke:#dc2626,color:#111
-    style L fill:#fef9c3,stroke:#ca8a04,color:#111
+    A["Prompt change"] --> B["Version store"] --> C["Regression suite"] --> D["Repeated Ollama runs"]
+    D --> E["Property checks + LLM judge"] --> F["Compare with live"] --> G{"CI gate"}
+    H["Human labels"] -.->|calibrate| E
+    G -->|PASS| I["Canary release"] --> J["Live"]
+    G -->|BLOCK| K["Blocked"]
+    G -->|INCONCLUSIVE| L["Review results"]
+    J -->|if something breaks| M["Rollback"]
+    classDef blue fill:#4A8FD6,stroke:#336699,color:#fff
+    classDef teal fill:#2A9D8F,stroke:#1F7268,color:#fff
+    classDef red fill:#D4567A,stroke:#9A3E59,color:#fff
+    classDef green fill:#5BB45F,stroke:#428345,color:#fff
+    classDef gold fill:#D9A421,stroke:#9D7718,color:#fff
+    class A,C,D blue
+    class B,F teal
+    class E,G,K,M red
+    class J green
+    class H,I,L gold
 ```
 
-### 📌 Release Gate Modes
+### 6.2 Main Working Steps
 
-| Gate Mode | Purpose |
-|---|---|
-| No Gate | Allows every change. |
-| Exact Match | Checks exact response matches. |
-| Average Score | Compares average evaluation scores. |
-| Noise-Aware Gate | Considers repeated-run variation and confidence intervals. |
+1. **Versioning:** every prompt change becomes an immutable, numbered version with metadata, so releases can be reproduced and reversed.
+2. **Testing:** each version runs on the regression suite multiple times, because outputs vary.
+3. **Scoring:** responses are scored by property checks and an LLM judge. The judge's agreement with human labels is measured with accuracy and Cohen's Kappa.
+4. **Comparison:** the candidate is compared with the live version using a paired bootstrap confidence interval, considering quality, latency and cost.
+5. **Release Gate:** the noise-aware gate checks whether a quality drop is larger than run-to-run variation and the set threshold, and whether latency or cost rose meaningfully.
+6. **Safe Release:** canary release, promotion after a stored PASS, and one-command rollback. A forced override is recorded with a reason.
+7. **Gate Evaluation:** deliberately bad and harmless edits measure the gate's catch rate and false-alarm rate.
 
-The noise-aware gate considers response quality alongside meaningful latency and cost changes.
-
----
-
-# 🧠 06. Intelligent Evaluation Engine
-
-TrustOps AI uses two evaluation approaches.
-
-### A. Property-Based Evaluation
-
-- `contains` – Checks required content.
-- `not_contains` – Detects unwanted content.
-- `regex` – Validates response patterns.
-- `max_length` – Checks response length.
-- `valid_json` – Validates JSON responses.
-- `refusal_expected` – Checks expected refusals.
-
-### B. LLM-as-a-Judge
-
-An LLM evaluates the quality of generated responses and provides a validated score.
-
-The judge is calibrated against human-labelled answers to understand how reliably it evaluates responses.
-
-### C. Statistical Comparison
-
-We use:
-
-- Repeated test runs.
-- Paired bootstrap confidence intervals.
-- Accuracy.
-- Cohen's Kappa.
-- Confusion matrix.
-
----
-
-# 📊 07. Performance Metrics
-
-The platform measures the reliability of both the LLM application and its release gate.
-
-| Metric | Meaning |
-|---|---|
-| 🎯 Catch Rate | Percentage of bad changes detected. |
-| ⚠️ False Alarm Rate | Percentage of harmless changes incorrectly blocked. |
-| 🤝 Cohen's Kappa | Agreement between human labels and AI judge. |
-| ⏱️ Latency | Time taken to generate responses. |
-| 💰 Token Cost | Estimated cost of model usage. |
-| 🔄 Rollback Time | Time required to restore an earlier version. |
-| 📉 Run-to-Run Noise | Variation between repeated evaluations. |
-
-### 📈 Evaluation Dashboard Concept
+### 6.3 Release Gate Decision
 
 ```mermaid
 flowchart LR
-    A["📥 Test Results"] --> B["📊 Quality Analysis"]
-    A --> C["⏱️ Latency Analysis"]
-    A --> D["💰 Cost Analysis"]
-    B --> E["📈 Dashboard"]
-    C --> E
-    D --> E
-    E --> F["🚦 Release Decision"]
-
-    style A fill:#dbeafe,stroke:#2563eb,color:#111
-    style B fill:#ede9fe,stroke:#7c3aed,color:#111
-    style C fill:#cffafe,stroke:#0891b2,color:#111
-    style D fill:#fef3c7,stroke:#d97706,color:#111
-    style E fill:#dcfce7,stroke:#16a34a,color:#111
-    style F fill:#ffedd5,stroke:#ea580c,color:#111
+    A["Candidate vs live<br/>quality, latency, cost"] --> B{"Noise-aware gate"}
+    B -->|conditions met| C["PASS"]
+    B -->|unacceptable drop| D["BLOCK"]
+    B -->|not enough evidence| E["INCONCLUSIVE"]
+    style A fill:#4A8FD6,stroke:#336699,color:#fff
+    style B fill:#D4567A,stroke:#9A3E59,color:#fff
+    style C fill:#5BB45F,stroke:#428345,color:#fff
+    style D fill:#D4567A,stroke:#9A3E59,color:#fff
+    style E fill:#D9A421,stroke:#9D7718,color:#fff
 ```
 
-*Dashboard charts will display actual evaluation results once the platform is implemented.*
-
----
-
-# 💻 08. Technology Stack
-
-| Layer | Technology |
+| Decision | Meaning |
 |---|---|
-| Programming | Python 3.10+ |
-| Backend | FastAPI |
-| Language Model | Ollama |
-| Database | SQLite |
-| Frontend | HTML, CSS, JavaScript |
-| Visualization | Chart.js |
-| Testing | Pytest |
-| CI/CD | GitHub Actions |
-| Packaging | Docker |
-| Version Control | Git & GitHub |
+| PASS | Candidate satisfies the release conditions |
+| BLOCK | Candidate shows unacceptable degradation |
+| INCONCLUSIVE | Evidence is insufficient for a reliable decision |
 
----
+### 6.4 Our Contribution
 
-# 📁 09. Project Structure
+- A measured evaluation of release gate reliability using catch rate and false-alarm rate.
+- A noise-aware gate decision based on repeated runs and confidence intervals.
+- Joint consideration of quality, latency and cost in release decisions.
+- A free, local-first setup that runs on a laptop.
 
-```text
-TrustOps-AI/
-│
-├── backend/
-│   └── main.py
-│
-├── frontend/
-│   ├── index.html
-│   ├── style.css
-│   └── script.js
-│
-├── prompts/
-│   └── prompt_versions.py
-│
-├── evaluation/
-│   ├── evaluator.py
-│   └── judge.py
-│
-├── tests/
-│   ├── test_prompts.py
-│   └── test_regression.py
-│
-├── data/
-│   └── DATA_CARD.md
-│
-├── docs/
-│   └── weekly_log.md
-│
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-├── .gitignore
-└── README.md
-```
+We do not claim to be the first tool of this kind.
 
----
+### 6.5 Baselines
 
-# 🗺️ 10. Development Roadmap
+1. A single well-written prompt without a gate.
+2. No Gate: every change is released.
+3. Exact-Match Gate.
+4. Average-Score Gate without noise handling.
 
-```mermaid
-flowchart TD
-    A["01. Project Setup"] --> B["02. Backend Development"]
-    B --> C["03. Local LLM Integration"]
-    C --> D["04. Regression Test Suite"]
-    D --> E["05. Response Evaluation"]
-    E --> F["06. Prompt Versioning"]
-    F --> G["07. Release Gate"]
-    G --> H["08. Canary & Rollback"]
-    H --> I["09. Dashboard & CI/CD"]
-    I --> J["10. Testing & Documentation"]
+### 6.6 Metrics and Success Criterion
 
-    classDef phase1 fill:#dbeafe,stroke:#2563eb,color:#111
-    classDef phase2 fill:#ede9fe,stroke:#7c3aed,color:#111
-    classDef phase3 fill:#cffafe,stroke:#0891b2,color:#111
-    classDef phase4 fill:#dcfce7,stroke:#16a34a,color:#111
-    classDef phase5 fill:#fef3c7,stroke:#d97706,color:#111
+**Metrics:** gate catch rate, false-alarm rate, judge agreement with human labels (Cohen's Kappa), run-to-run variation, latency, token usage and cost, and rollback time.
 
-    class A,B phase1
-    class C,D phase2
-    class E,F phase3
-    class G,H phase4
-    class I,J phase5
-```
+**Success criterion:** to be agreed with the project guide. An example target is that the noise-aware gate catches clearly more harmful changes than the average-score gate with a low false-alarm rate, and the full demonstration works from a fresh clone.
 
----
+## 7. Related Work and Existing Solutions
 
-# 🧪 11. Dataset
+| Existing Tool | Relevant Capability | Link |
+|---|---|---|
+| Langfuse | Prompt management and prompt CI/CD | [Langfuse Prompt CI/CD](https://langfuse.com/resources/engineering/prompt-cicd) |
+| Promptfoo | Prompt testing and CI/CD integration | [Promptfoo CI/CD](https://promptfoo.dev/docs/integrations/ci-cd/) |
+| promptreg | Open-source Python package for prompt regression testing | [promptreg](https://pypi.org/project/promptreg/) |
 
-Our project uses a team-created dataset.
+**Our focus:** combining immutable versioning, repeated regression testing, noise-aware release decisions, judge calibration, catch-rate and false-alarm evaluation, and safe promotion and rollback.
 
-| Dataset Component | Target Size |
-|---|---:|
-| Regression Test Cases | 150–300 |
-| Human-Labelled Answers | Approximately 100 |
-| Deliberately Bad Prompt Edits | 30+ |
-| Harmless Prompt Edits | 30+ |
+## 8. Risks
 
-Test categories include:
+| Risk | Possible Impact | Mitigation Plan |
+|---|---|---|
+| Small local model is a weak judge | Incorrect evaluations | Report judge agreement honestly and try a larger local model if possible |
+| Noisy results with few test cases | Unreliable gate decisions | Repeated runs, confidence intervals and a larger suite |
+| Human labelling workload | Delays in dataset preparation | Start early and use two raters on a subset |
+| Scope growth | Complexity and delays | Keep the non-goals binding |
 
-- Normal cases
-- Edge cases
-- Adversarial cases
-- Past-failure cases
+## 9. Reference Papers
 
-Dataset sources, licences, row counts and splits will be documented in `DATA_CARD.md`.
+1. L. Zheng, W.-L. Chiang, Y. Sheng, et al., "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena," *NeurIPS 2023, Datasets and Benchmarks Track*. [arXiv](https://arxiv.org/abs/2306.05685) · [NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2023/hash/91f18a1287b398d378ef22505bf41832-Abstract.html)
+   *Relevance:* limitations and biases of LLM judges, motivating calibration against human labels.
+2. M. T. Ribeiro, T. Wu, C. Guestrin, S. Singh, "Beyond Accuracy: Behavioral Testing of NLP Models with CheckList," *ACL 2020*, pp. 4902–4912. [arXiv](https://arxiv.org/abs/2005.04118) · [ACL Anthology](https://aclanthology.org/2020.acl-main.442/) · [DOI](https://doi.org/10.18653/v1/2020.acl-main.442) · [Code](https://github.com/marcotcr/checklist)
+   *Relevance:* behavioural testing with test properties instead of only exact text matching.
+3. B. Efron, "Bootstrap Methods: Another Look at the Jackknife," *Annals of Statistics*, 1979.
+   *Relevance:* statistical foundation for bootstrap confidence intervals.
+4. J. Cohen, "A Coefficient of Agreement for Nominal Scales," *Educational and Psychological Measurement*, 1960.
+   *Relevance:* foundation for Cohen's Kappa.
+5. D. Sculley et al., "Hidden Technical Debt in Machine Learning Systems," *NeurIPS 2015*.
+   *Relevance:* motivates reliable testing and release management.
 
----
+> References 1 and 2 were checked online. References 3 to 5 must be verified before final submission. The final report requires 12–20 references.
 
-# ⚙️ 12. Installation and Setup
+## 10. Handbook Compliance and Sources
 
-### Prerequisites
+This project follows the Mini Project Handbook 2026–27, AI & DS, Sanjivani University: problem MP-12.3, repository rules (Section 3.2) and the week-by-week plan (Section 2.2).
 
-- Python 3.10 or above.
-- Git.
-- Ollama.
-- Docker (for containerized execution).
+**Repository naming convention:** `SU-AIDS-TY-MP-2026-<DIV>-<TEAM>-<slug>`
 
-### Step 1: Clone Repository
+### Team Development Guidelines
 
-```bash
-git clone YOUR_REPOSITORY_URL
-cd TrustOps-AI
-```
+- Every member contributes through individual branches and pull requests.
+- Maintain a weekly progress log at `docs/weekly_log.md`.
+- Never commit secrets, private data or model weights.
+- Declare the use of AI coding assistants in the report's tooling appendix.
+- Every member must be able to explain the project code.
+- Keep the repository organised and the README updated.
 
-### Step 2: Create Virtual Environment
-
-```bash
-python -m venv venv
-```
-
-### Step 3: Activate Environment
-
-Windows:
-
-```bash
-venv\Scripts\activate
-```
-
-### Step 4: Install Dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 5: Start Backend
-
-```bash
-uvicorn backend.main:app --reload
-```
-
-### Step 6: Open API Documentation
-
-```text
-http://127.0.0.1:8000/docs
-```
-
-*These instructions will be finalized as the corresponding modules are developed.*
-
----
-
-# 👥 13. Team TrustOps AI
-
-| Member | Responsibility |
-|---|---|
-| **Vaishnavi Nitin Bhise** | LLM Application, FastAPI, Docker |
-| **Srushti Navnath Jamdar** | Test Suite, Annotation, Judge Calibration |
-| **Pranjal Dhananjay Dhamane** | Versioning, CI Gate, Canary & Rollback |
-
-### 🤝 Collaboration
-
-We work together using GitHub branches, commits and pull requests to maintain code quality and track project progress.
-
----
-
-# 🌟 14. Our Unique Contribution
-
-What makes TrustOps AI valuable?
-
-1. **Noise-aware evaluation:** Uses repeated runs and confidence intervals to make better release decisions.
-2. **Gate reliability measurement:** Evaluates how often the gate catches bad changes and incorrectly blocks harmless changes.
-3. **Multi-dimensional decisions:** Considers quality, latency and cost together.
-4. **Local-first architecture:** Uses free and open-source tools to run on a laptop.
-5. **Safe releases:** Supports canary promotion and rollback.
-
----
-
-# 🔮 15. Future Enhancements
-
-Potential extensions beyond this semester's scope:
-
-- Advanced hallucination and safety evaluation.
-- Full production monitoring.
-- Multi-model support.
-- Cloud deployment.
-- Multilingual evaluation.
-
----
-
-# 📚 16. References
-
-1. [Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena](https://arxiv.org/abs/2306.05685)
-2. [Beyond Accuracy: Behavioral Testing of NLP Models with CheckList](https://arxiv.org/abs/2005.04118)
-3. [Langfuse – Prompt CI/CD](https://langfuse.com/resources/engineering/prompt-cicd)
-4. [Promptfoo – CI/CD Integration](https://promptfoo.dev/docs/integrations/ci-cd/)
-5. [FastAPI Documentation](https://fastapi.tiangolo.com/)
-6. [Ollama Documentation](https://ollama.com/)
-7. [SQLite Documentation](https://www.sqlite.org/docs.html)
-8. [GitHub Actions Documentation](https://docs.github.com/actions)
-
----
-
-# 🔐 17. Project Guidelines
-
-- Free and open-source tools only.
-- Never commit API keys, secrets or private model weights.
-- Keep test results reproducible.
-- Report failures and evaluation variance honestly.
-- Maintain weekly progress logs.
-- Use branches and pull requests for team collaboration.
-- Declare AI coding assistants in the final report.
-
----
-
-<div align="center">
-
-## 💙 TRUSTOPS AI
-
-### "Test Before You Trust. Evaluate Before You Release."
-
-**Building Trust in Every AI Release.**
-
-Made with ❤️ by Team TrustOps AI
-
-</div>
+**TrustOps AI:** making LLM prompt releases more reliable and testable.
