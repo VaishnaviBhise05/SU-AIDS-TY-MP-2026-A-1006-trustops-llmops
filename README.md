@@ -220,10 +220,6 @@ TrustOps-AI/
 This is a suggested structure. The folders and files should be adjusted
 to match the actual implementation.
 
-## 10. Getting Started
-
-The following commands are a planned setup example. They assume the
-project uses the folder structure shown above.
 
 ### Prerequisites
 
@@ -274,7 +270,7 @@ streamlit run frontend/app.py
 > dependencies and configuration are finalized. Store API keys in
 > environment variables; do not commit secrets to the repository.
 
-## 11. Expected Outcomes
+## 10. Expected Outcomes
 
 TrustOps AI is intended to help developers:
 
@@ -285,7 +281,7 @@ TrustOps AI is intended to help developers:
 -   Understand response-time and API-cost trends.
 -   Maintain prompt history and restore earlier versions.
 
-## 12. Limitations
+## 11. Limitations
 
 -   Automated evaluation may not detect every incorrect or misleading
     response.
@@ -298,7 +294,7 @@ TrustOps AI is intended to help developers:
 -   Human review may still be necessary for high-impact or ambiguous
     outputs.
 
-## 13. Future Scope
+## 12. Future Scope
 
 -   Integration with multiple LLM providers.
 -   Real-time monitoring and configurable alerts.
@@ -307,7 +303,7 @@ TrustOps AI is intended to help developers:
 -   Team collaboration and role-based access.
 -   Integration with CI/CD pipelines for automated regression testing.
 
-## 14. Conclusion
+## 13. Conclusion
 
 TrustOps AI aims to improve the reliability of LLM-based applications
 through testing, evaluation and monitoring. By combining response
