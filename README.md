@@ -190,7 +190,6 @@ and evaluation results, depending on the final implementation.
 ## 8. Technology Stack
 
   Technology         Planned Purpose
-  ------------------ ----------------------------------------------------
   Python             Main programming language and application logic
   FastAPI            Backend API development
   Streamlit          Interactive dashboard and user interface
