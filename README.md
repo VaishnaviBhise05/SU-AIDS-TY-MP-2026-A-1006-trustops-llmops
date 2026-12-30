@@ -23,9 +23,9 @@ Mini Project 2026–27 | TY B.Tech AI & DS | Sanjivani University | Handbook pro
 
 | Name | PRN | GitHub username | Main responsibility |
 |---|---|---|---|
-| [Name 1] | [PRN] | [username] | LLM application, FastAPI, Docker |
-| [Name 2] | [PRN] | [username] | Test suite, annotation, judge calibration |
-| [Name 3] | [PRN] | [username] | Versioning, CI gate, canary and rollback |
+| Vaishnavi Nitin Bhise | 2124UDSF1006 | [username] | LLM application, FastAPI, Docker |
+| Srushti Navnath Jamdar | 2124UDSF1030 | [username] | Test suite, annotation, judge calibration |
+| Pranjal Dhananjay Dhamane | 2124UDSF1035 | [username] | Versioning, CI gate, canary and rollback |
 
 ## 2. Problem statement
 
