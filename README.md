@@ -4,7 +4,7 @@
 
 Mini Project 2026–27 | TY B.Tech AI & DS | Sanjivani University | Handbook problem code **MP-12.3**
 
-## 1. Project 
+## 1. Project identity
 
 | Item | Details |
 |---|---|
